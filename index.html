@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<!-- GENERATED from library/Scan.html by tools/build-scanner.py — do not edit by hand. -->
+<!-- RMT Meal Tracking — Copyright (c) 2026 Azwan Wahib. All rights reserved.
+     Proprietary software, licensed only to schools authorised by Azwan Wahib.
+     Copying, modifying or sharing this code is not permitted. See LICENSE. -->
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Kantin RMT">
+  <meta name="referrer" content="no-referrer">
+  <title>Kantin RMT</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  
+  <base target="_top">
+  <!-- RMT Meal Tracking — Copyright (c) 2026 Azwan Wahib. All rights reserved.
+     Proprietary software, licensed only to schools authorised by Azwan Wahib.
+     Copying, modifying or sharing this code is not permitted. See LICENSE. -->
+<style>
+  /* Shared styles for all RMT pages. */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: #1f2328; background: #f6f7f9; font-size: 16px; line-height: 1.4;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 0 0 12px; }
+  .muted { color: #59636e; font-size: 14px; }
+  .card { background: #fff; border: 1px solid #d1d9e0; border-radius: 10px; padding: 16px; margin: 0 0 16px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  label { font-size: 14px; color: #59636e; display: block; margin-bottom: 4px; }
+  input, select, button { font: inherit; }
+  input[type=text], input[type=password], input[type=month], input[type=tel], select {
+    padding: 10px 12px; border: 1px solid #c3cbd3; border-radius: 8px; background: #fff; min-width: 160px;
+  }
+  button, .btn {
+    display: inline-block; padding: 10px 16px; border-radius: 8px; border: 1px solid #c3cbd3;
+    background: #fff; color: #1f2328; cursor: pointer; text-decoration: none; font-weight: 600;
+  }
+  button.primary, .btn.primary { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+  button.danger { background: #fff; border-color: #cf222e; color: #cf222e; }
+  button:disabled { opacity: .5; cursor: default; }
+  .msg { margin-top: 10px; font-size: 14px; }
+  .msg.err { color: #cf222e; }
+  .msg.ok { color: #1a7f37; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e8ee; padding: 6px 8px; text-align: left; white-space: nowrap; }
+  th { background: #f6f8fa; position: sticky; top: 0; }
+  .scroll { overflow: auto; max-height: 70vh; }
+  .hidden { display: none !important; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+</style>
+
+  <style>
+    /* Canteen scanner: huge text, huge buttons, no menus. */
+    body.scan { background: #111; color: #fff; font-size: 20px; overscroll-behavior: none; }
+    .screen { min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+              justify-content: center; padding: 20px; text-align: center; gap: 20px; }
+    .big { font-size: 30px; font-weight: 700; line-height: 1.25; }
+    .icon { font-size: 80px; }
+    .huge { font-size: 26px; padding: 22px 26px; border-radius: 16px; border: none; font-weight: 700;
+            background: #1f6feb; color: #fff; width: 100%; max-width: 520px; cursor: pointer; }
+    .huge.grey { background: #3a3f45; }
+    .staff-grid { display: grid; grid-template-columns: 1fr; gap: 14px; width: 100%; max-width: 520px; }
+    .staff-grid button { font-size: 28px; padding: 26px; border-radius: 16px; border: none;
+                         background: #2d333b; color: #fff; font-weight: 700; }
+    /* PIN pad */
+    .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; max-width: 360px; }
+    .pad button { font-size: 34px; padding: 18px 0; border-radius: 14px; border: none; background: #2d333b; color: #fff; }
+    #pin-dots { font-size: 44px; letter-spacing: 14px; min-height: 56px; }
+    /* Scanner */
+    #sc-scan { justify-content: flex-start; padding: 12px; gap: 12px; }
+    #mode-title { font-size: 24px; font-weight: 700; }
+    #reader { width: 100%; max-width: 520px; border-radius: 12px; overflow: hidden; background: #000; min-height: 240px; }
+    #reader video { width: 100% !important; }
+    #camera-msg { font-size: 20px; color: #ffd33d; }
+    .file-btn { display: block; position: relative; overflow: hidden; }
+    .file-btn input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+    .manual { display: flex; gap: 10px; width: 100%; max-width: 520px; }
+    .manual input { flex: 1; font-size: 24px; padding: 14px; border-radius: 12px; border: none;
+                    text-transform: uppercase; min-width: 0; letter-spacing: 2px; }
+    .manual button { font-size: 22px; padding: 14px 18px; border-radius: 12px; border: none; background: #1f6feb; color: #fff; font-weight: 700; }
+    .footer { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 520px;
+              font-size: 18px; color: #9aa4ae; margin-top: auto; }
+    .footer button { font-size: 18px; padding: 10px 16px; border-radius: 10px; border: 1px solid #555; background: transparent; color: #ddd; }
+    /* Result overlay */
+    .result { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+              justify-content: center; text-align: center; padding: 16px; gap: 10px; z-index: 10; }
+    .result.ok { background: #1a7f37; }
+    .result.warn { background: #bf6a02; }
+    .result.bad { background: #b3261e; }
+    .result.wait { background: rgba(0,0,0,.75); }
+    #res-photo { height: 60vh; max-width: 90vw; object-fit: cover; border-radius: 16px; border: 6px solid #fff; background: #ddd; }
+    #res-nophoto { height: 60vh; width: 45vh; max-width: 90vw; border-radius: 16px; background: #9aa0a6; color: #fff;
+                   display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; }
+    #res-title { font-size: 34px; font-weight: 800; }
+    #res-name { font-size: 40px; font-weight: 800; line-height: 1.15; }
+    #res-class { font-size: 32px; font-weight: 700; }
+    .banner { position: fixed; top: 0; left: 0; right: 0; background: #cf222e; color: #fff; padding: 14px;
+              font-size: 22px; font-weight: 700; text-align: center; z-index: 20; }
+  </style>
+  <script src="vendor/html5-qrcode-2.3.8.min.js"></script>
+  <!-- jsQR: robust decoder for the "photo of QR" fallback -->
+  <script src="vendor/jsQR-1.4.0.js"></script>
+</head>
+<body class="scan" data-lang="AUTO" data-scanner="">
+  <div id="offline" class="banner hidden"></div>
+  <div id="sound-hint" class="banner hidden" style="background:#1f6feb;top:auto;bottom:0"></div>
+
+  <section id="sc-loading" class="screen"><div class="big" id="t-loading">…</div></section>
+
+  <!-- Not activated -->
+  <section id="sc-activate" class="screen hidden">
+    <div class="icon">📵</div>
+    <div class="big" id="t-notActivated"></div>
+    <button id="btn-activate" class="huge grey"></button>
+    <div class="muted" id="t-orType" style="color:#9aa4ae;font-size:18px"></div>
+    <div class="manual" id="act-row">
+      <input type="text" id="act-code" autocomplete="off" autocorrect="off" spellcheck="false"
+             autocapitalize="characters" maxlength="16" placeholder="XXXX-XXXX-XXXX">
+      <button id="act-go">OK</button>
+    </div>
+  </section>
+
+  <!-- Who is on duty? -->
+  <section id="sc-staff" class="screen hidden">
+    <div class="big" id="t-who"></div>
+    <div id="staff-list" class="staff-grid"></div>
+  </section>
+
+  <!-- Staff PIN (only if StaffPinRequired) -->
+  <section id="sc-pin" class="screen hidden">
+    <div class="big" id="pin-name"></div>
+    <div id="pin-dots"></div>
+    <div class="pad" id="pad"></div>
+    <div id="pin-msg" class="big" style="font-size:22px;color:#ffd33d"></div>
+    <button id="pin-back" class="huge grey"></button>
+  </section>
+
+  <!-- Scanner -->
+  <section id="sc-scan" class="screen hidden">
+    <div id="mode-title"></div>
+    <div id="reader"></div>
+    <div id="camera-msg" class="hidden"></div>
+    <div id="camera-diag" class="hidden" style="font-size:13px;color:#9aa4ae;word-break:break-all"></div>
+    <button id="camera-retry" class="huge hidden"></button>
+    <a id="go-hosted" class="huge hidden" target="_top" style="text-decoration:none;display:block;background:#1a7f37"></a>
+    <label class="huge grey file-btn"><span id="t-photoBtn"></span>
+      <input type="file" id="file-input" accept="image/*" capture="environment">
+    </label>
+    <div class="manual" id="manual">
+      <input type="text" id="manual-id" autocomplete="off" autocorrect="off" spellcheck="false"
+             autocapitalize="characters" maxlength="12">
+      <button id="manual-go"></button>
+    </div>
+    <div class="footer" id="footer">
+      <span id="staff-now"></span>
+      <button id="btn-switch"></button>
+    </div>
+  </section>
+  <div id="reader-file" class="hidden"></div>
+
+  <!-- Full-screen result -->
+  <div id="result" class="result hidden">
+    <img id="res-photo" class="hidden" alt="">
+    <div id="res-nophoto" class="hidden"></div>
+    <div id="res-title"></div>
+    <div id="res-name"></div>
+    <div id="res-class"></div>
+  </div>
+
+  <script>
+(function () {
+  var m = location.search.match(/[?&]s=([A-Za-z0-9_-]{20,120})(?:&|$)/);
+  var id = null;
+  try {
+    if (m) { id = m[1]; localStorage.setItem('rmt_school', id); }
+    else id = localStorage.getItem('rmt_school');
+  } catch (e) { id = m ? m[1] : null; }
+  window.RMT_SCHOOL = id || '';
+  window.RMT_NEEDS_SCHOOL = !id;
+  window.RMT_API_URL = id ? 'https://script.google.com/macros/s/' + id + '/exec' : 'about:blank';
+})();
+</script>
+<!-- RMT Meal Tracking — Copyright (c) 2026 Azwan Wahib. All rights reserved.
+     Proprietary software, licensed only to schools authorised by Azwan Wahib.
+     Copying, modifying or sharing this code is not permitted. See LICENSE. -->
+<script>
+/**
+ * Shared browser helpers for all RMT pages.
+ * Security note: these only make calls; every server function re-checks the
+ * caller's role. Hiding a button here is never the protection.
+ */
+var RMT = (function () {
+  /** Calls a server function and returns a Promise. */
+  function api(fn) {
+    var args = Array.prototype.slice.call(arguments, 1);
+    // Hosted scanner (GitHub Pages): no google.script.run there, so call the
+    // web app's JSON API instead. Same server functions, same role checks.
+    if (window.RMT_API_URL) {
+      return fetch(window.RMT_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // "simple" request: no CORS preflight
+        body: JSON.stringify({ fn: fn, args: args }),
+        redirect: 'follow',
+        cache: 'no-store'
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        if (res && res.ok) return res.result;
+        throw new Error((res && res.error) || 'ERROR');
+      });
+    }
+    return new Promise(function (resolve, reject) {
+      // One connector function for every page call: api(name, args).
+      google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).api(fn, args);
+    });
+  }
+
+  /** localStorage that never throws (private mode, storage disabled…). */
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    remove: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  /** Keys used in localStorage. Only tokens/staff name — never student data. */
+  // Hosted scanner serves many schools: keep each school's token separate.
+  var NS = window.RMT_SCHOOL ? 'rmt_' + String(window.RMT_SCHOOL).slice(-10) + '_' : 'rmt_';
+  var KEYS = { device: NS + 'device', session: 'rmt_session', staff: NS + 'staff' };
+
+  function isForbidden(err) {
+    return String((err && err.message) || err).indexOf('FORBIDDEN') >= 0;
+  }
+
+  function $(id) { return document.getElementById(id); }
+
+  /** Creates an element; text is always set with textContent (no HTML injection). */
+  function el(tag, props, children) {
+    var e = document.createElement(tag);
+    if (props) Object.keys(props).forEach(function (k) {
+      if (k === 'text') e.textContent = props[k];
+      else if (k === 'className') e.className = props[k];
+      else if (k.indexOf('on') === 0) e.addEventListener(k.substr(2), props[k]);
+      else e.setAttribute(k, props[k]);
+    });
+    (children || []).forEach(function (c) { if (c) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return e;
+  }
+
+  function show(id, on) { $(id).classList.toggle('hidden', !on); }
+
+  /** Local date as yyyy-MM-dd (phone clock). */
+  function localDate() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+
+  /** Current month as yyyy-MM. */
+  function thisMonth() { return localDate().substr(0, 7); }
+
+  return { api: api, store: store, KEYS: KEYS, isForbidden: isForbidden, $: $, el: el, show: show,
+           localDate: localDate, thisMonth: thisMonth };
+})();
+</script>
+
+  <script>
+  (function () {
+    var $ = RMT.$, store = RMT.store, KEYS = RMT.KEYS;
+
+    // ---- Text (BM default, EN optional via Settings.CanteenLanguage) ----
+    var TEXT = {
+      BM: {
+        loading: 'Sedang dibuka…',
+        notActivated: 'Telefon ini belum diaktifkan.\nSila minta admin.',
+        activateBtn: 'Admin: imbas QR pengaktifan',
+        orType: 'atau taip kod di bawah QR 2:',
+        needSchool: 'Pengimbas belum disambung ke sekolah.\nImbas QR 1 dari skrin admin dengan kamera telefon.\nJika anda membuka ikon di skrin utama: padam ikon ini, buka pautan QR 1, kemudian tambah ke skrin utama sekali lagi.',
+        photoTip: 'Tip: ambil gambar dekat & lurus, isi skrin dengan QR.',
+        activateTitle: 'Imbas QR pengaktifan dari skrin admin',
+        activated: 'Telefon berjaya diaktifkan!',
+        badActivation: 'Kod pengaktifan tidak sah atau tamat tempoh',
+        notActivationQr: 'Ini bukan QR pengaktifan',
+        who: 'Siapa bertugas hari ini?\nTekan nama anda.',
+        pin: 'Masukkan PIN',
+        wrongPin: 'PIN salah. Cuba lagi.',
+        locked: 'Terlalu banyak cubaan. Tunggu 15 minit.',
+        back: 'Kembali',
+        scanTitle: 'Imbas kad murid',
+        photoBtn: '📷 Ambil gambar QR',
+        manualPh: 'Taip ID kad',
+        send: 'Hantar',
+        switchStaff: 'Tukar staf',
+        tapForSound: '🔈 Tekan skrin sekali untuk bunyi',
+        noStaff: 'Tiada nama staf kantin.\nAdmin boleh tambah staf dalam tab Users (Role CANTEEN).',
+        onDuty: 'Bertugas: ',
+        ok: '✓ BOLEH MAKAN',
+        already: '⚠ SUDAH MAKAN HARI INI',
+        notFound: '✗ Tiada dalam senarai.\nSila jumpa guru.',
+        outside: '✗ Bukan waktu makan',
+        error: '✗ Ralat. Cuba sekali lagi.',
+        unreadable: '✗ QR tidak dapat dibaca. Cuba lagi.',
+        checking: 'Sedang disemak…',
+        noPhoto: 'Tiada gambar',
+        offline: 'Tiada internet — imbasan dihentikan',
+        cameraFail: 'Kamera tidak dapat dibuka.\nTekan "Ambil gambar QR".',
+        cameraDenied: 'Kebenaran kamera ditolak.\nBenarkan kamera untuk laman ini dalam tetapan pelayar, kemudian tekan "Cuba lagi".',
+        retryCamera: 'Cuba lagi',
+        goHosted: '📷 Buka pengimbas kamera langsung'
+      },
+      EN: {
+        loading: 'Opening…',
+        notActivated: 'Phone not activated.\nAsk admin.',
+        activateBtn: 'Admin: scan activation QR',
+        orType: 'or type the code shown under QR 2:',
+        needSchool: 'Scanner not linked to a school yet.\nScan QR 1 on the admin screen with the phone camera.\nIf you opened a home-screen icon: delete it, open the QR 1 link, then add it to the home screen again.',
+        photoTip: 'Tip: take the photo close and straight, filling the screen with the QR.',
+        activateTitle: 'Scan the activation QR on the admin screen',
+        activated: 'Phone activated!',
+        badActivation: 'Activation code invalid or expired',
+        notActivationQr: 'This is not an activation QR',
+        who: 'Who is on duty today?\nTap your name.',
+        pin: 'Enter PIN',
+        wrongPin: 'Wrong PIN. Try again.',
+        locked: 'Too many tries. Wait 15 minutes.',
+        back: 'Back',
+        scanTitle: 'Scan student card',
+        photoBtn: '📷 Take photo of QR',
+        manualPh: 'Type card ID',
+        send: 'Send',
+        switchStaff: 'Switch staff',
+        tapForSound: '🔈 Tap the screen once for sound',
+        noStaff: 'No canteen staff names.\nThe admin can add staff in the Users tab (Role CANTEEN).',
+        onDuty: 'On duty: ',
+        ok: '✓ OK TO EAT',
+        already: '⚠ ALREADY SERVED TODAY',
+        notFound: '✗ Not registered.\nPlease see your teacher.',
+        outside: '✗ Not meal time',
+        error: '✗ Error. Please try again.',
+        unreadable: '✗ Could not read QR. Try again.',
+        checking: 'Checking…',
+        noPhoto: 'No photo',
+        offline: 'No internet — scanning stopped',
+        cameraFail: 'Camera could not start.\nTap "Take photo of QR".',
+        cameraDenied: 'Camera permission denied.\nAllow the camera for this site in the browser settings, then tap "Try again".',
+        retryCamera: 'Try again',
+        goHosted: '📷 Open live-camera scanner'
+      }
+    };
+    // Language: from the server template, or (hosted scanner) the last value
+    // the server sent, remembered on the phone. Updated after getScannerConfig.
+    var langAttr = document.body.getAttribute('data-lang');
+    if (langAttr === 'AUTO') langAttr = RMT.store.get('rmt_lang') || 'BM';
+    var T = TEXT[langAttr === 'EN' ? 'EN' : 'BM'];
+
+    /** Sets text keeping line breaks. */
+    function setText(id, s) {
+      var e = $(id); e.textContent = '';
+      String(s).split('\n').forEach(function (line, i) {
+        if (i) e.appendChild(document.createElement('br'));
+        e.appendChild(document.createTextNode(line));
+      });
+    }
+
+    function applyTexts() {
+    setText('t-loading', T.loading);
+    setText('t-notActivated', T.notActivated);
+    setText('btn-activate', T.activateBtn);
+    setText('t-orType', T.orType);
+    setText('t-who', T.who);
+    setText('pin-back', T.back);
+    setText('t-photoBtn', T.photoBtn);
+    setText('manual-go', T.send);
+    setText('btn-switch', T.switchStaff);
+    setText('offline', T.offline);
+    setText('res-nophoto', T.noPhoto);
+    $('manual-id').placeholder = T.manualPh;
+    }
+    applyTexts();
+
+    // ---- State ----
+    var S = {
+      token: null, cfg: null, staff: null, mode: 'scan',
+      busy: false, lastText: '', lastTime: 0,
+      showing: false, flashTimer: null, afterFlash: null, // a scan result is on screen (can be skipped)
+      scanner: null, cameraOn: false, offline: !navigator.onLine
+    };
+
+    function screen(id) {
+      ['sc-loading', 'sc-activate', 'sc-staff', 'sc-pin', 'sc-scan'].forEach(function (s) { RMT.show(s, s === id); });
+      if (id !== 'sc-scan') pauseCamera();
+    }
+
+    // ---- Start-up ----
+    function init() {
+      if (window.RMT_NEEDS_SCHOOL) { // hosted page opened without ?s=<school>: nothing to talk to yet
+        setText('t-notActivated', T.needSchool);
+        RMT.show('btn-activate', false); RMT.show('t-orType', false); RMT.show('act-row', false);
+        return screen('sc-activate');
+      }
+      S.token = store.get(KEYS.device) || store.get(KEYS.session) || '';
+      screen('sc-loading');
+      RMT.api('getScannerConfig', S.token).then(function (cfg) {
+        S.cfg = cfg;
+        if (TEXT[cfg.lang] && TEXT[cfg.lang] !== T) { T = TEXT[cfg.lang]; applyTexts(); }
+        RMT.store.set('rmt_lang', cfg.lang);
+        chooseStaff();
+      }).catch(function (err) {
+        if (RMT.isForbidden(err)) {
+          // Unknown, revoked or expired device: forget the token, ask admin.
+          store.remove(KEYS.device);
+          S.token = '';
+          screen('sc-activate');
+        } else {
+          setText('t-loading', T.error);
+          setTimeout(init, 4000);
+        }
+      });
+    }
+
+    // ---- Activation ----
+    $('btn-activate').addEventListener('click', function () {
+      unlockAudio();
+      startScanner('activate');
+    });
+
+    function typedActivation() {
+      var v = $('act-code').value.trim();
+      if (!v || S.busy) return;
+      $('act-code').blur();
+      unlockAudio();
+      doActivate(v, function () { screen('sc-activate'); });
+    }
+    $('act-go').addEventListener('click', typedActivation);
+    $('act-code').addEventListener('keydown', function (e) { if (e.key === 'Enter') typedActivation(); });
+
+    function doActivate(text, onFail) {
+      onFail = onFail || function () { resumeCamera(); };
+      S.busy = true;
+      pauseCamera();
+      overlay('wait', T.checking);
+      RMT.api('activateDevice', text).then(function (r) {
+        if (r && r.ok) {
+          store.set(KEYS.device, r.token);
+          store.remove(KEYS.staff);
+          flash('ok', T.activated, null, function () { S.mode = 'scan'; init(); });
+        } else {
+          flash('bad', T.badActivation, null, onFail);
+        }
+      }).catch(function () {
+        flash('bad', T.error, null, onFail);
+      });
+    }
+
+    // ---- Staff selection ----
+    function chooseStaff() {
+      var cfg = S.cfg;
+      if (!cfg.staff.length) { // no canteen users set up (or admin testing)
+        S.staff = { name: cfg.deviceLabel, ref: '', date: RMT.localDate() };
+        return startScanner('scan');
+      }
+      var saved = null;
+      try { saved = JSON.parse(store.get(KEYS.staff) || 'null'); } catch (e) { saved = null; }
+      if (saved && saved.date === RMT.localDate() && cfg.staff.indexOf(saved.name) >= 0 &&
+          (!cfg.pinRequired || /^S\./.test(saved.ref))) {
+        S.staff = saved;
+        return startScanner('scan');
+      }
+      showStaffList();
+    }
+
+    function showStaffList() {
+      if (!S.cfg.staff.length) return chooseStaff(); // no names to show: never an empty screen
+      var list = $('staff-list');
+      list.textContent = '';
+      S.cfg.staff.forEach(function (name) {
+        list.appendChild(RMT.el('button', { text: name, onclick: function () { pickStaff(name); } }));
+      });
+      screen('sc-staff');
+    }
+
+    function pickStaff(name) {
+      unlockAudio();
+      if (S.cfg.pinRequired) return showPin(name);
+      saveStaff(name, name);
+    }
+
+    function saveStaff(name, ref) {
+      S.staff = { name: name, ref: ref, date: RMT.localDate() };
+      store.set(KEYS.staff, JSON.stringify(S.staff)); // remembered until midnight
+      startScanner('scan');
+    }
+
+    // "Tukar staf": reload the staff names (admin may have just added some), then
+    // show them. With no canteen staff in Users, say so and keep scanning.
+    $('btn-switch').addEventListener('click', function () {
+      if (S.busy) return;
+      S.busy = true;
+      RMT.api('getScannerConfig', S.token).then(function (cfg) {
+        S.busy = false;
+        S.cfg = cfg;
+        if (!cfg.staff.length) {
+          S.busy = true;
+          return flash('wait', T.noStaff, null, function () { S.busy = false; resumeCamera(); }, 3000);
+        }
+        if (S.staff && /^S\./.test(S.staff.ref)) RMT.api('logout', S.staff.ref).catch(function () {});
+        store.remove(KEYS.staff);
+        S.staff = null;
+        showStaffList();
+      }).catch(function (err) {
+        S.busy = false;
+        if (RMT.isForbidden(err)) { store.remove(KEYS.device); S.token = ''; return screen('sc-activate'); }
+        flash('bad', T.error);
+      });
+    });
+
+    // ---- PIN pad ----
+    var pin = '', pinName = '';
+    function showPin(name) {
+      pinName = name; pin = '';
+      setText('pin-name', name + '\n' + T.pin);
+      setText('pin-msg', '');
+      drawDots();
+      screen('sc-pin');
+    }
+    function drawDots() { $('pin-dots').textContent = '●●●●'.substr(0, pin.length) + '○○○○'.substr(0, 4 - pin.length); }
+    ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', ''].forEach(function (k) {
+      var b = RMT.el('button', { text: k });
+      if (!k) b.style.visibility = 'hidden';
+      b.addEventListener('click', function () {
+        if (k === '⌫') pin = pin.slice(0, -1);
+        else if (pin.length < 4) pin += k;
+        drawDots();
+        if (pin.length === 4) submitPin();
+      });
+      $('pad').appendChild(b);
+    });
+    function submitPin() {
+      var p = pin; pin = '';
+      setText('pin-msg', T.checking);
+      RMT.api('loginWithPin', pinName, p).then(function (r) {
+        drawDots();
+        if (r.ok) return saveStaff(r.name, r.token);
+        setText('pin-msg', r.error === 'LOCKED' ? T.locked : T.wrongPin);
+      }).catch(function () { drawDots(); setText('pin-msg', T.error); });
+    }
+    $('pin-back').addEventListener('click', showStaffList);
+
+    // ---- Camera ----
+    function startScanner(mode) {
+      S.mode = mode;
+      var scan = mode === 'scan';
+      setText('mode-title', scan ? T.scanTitle : T.activateTitle);
+      RMT.show('manual', scan);
+      RMT.show('footer', scan);
+      if (S.staff) $('staff-now').textContent = T.onDuty + S.staff.name;
+      screen('sc-scan');
+      if (scan) maybeShowSoundHint();
+      if (S.cameraOn) return resumeCamera();
+      if (!window.Html5Qrcode) return cameraFailed('html5-qrcode not loaded');
+      try {
+        S.scanner = S.scanner || new Html5Qrcode('reader', { verbose: false });
+        S.scanner.start(
+          { facingMode: 'environment' },
+          {
+            fps: 10,
+            qrbox: function (w, h) { var s = Math.min(250, Math.floor(Math.min(w, h) * 0.8)); return { width: s, height: s }; }
+          },
+          onDecode,
+          function () { /* no QR in this frame — ignore */ }
+        ).then(function () { S.cameraOn = true; RMT.show('camera-msg', false); })
+         .catch(cameraFailed);
+      } catch (e) { cameraFailed(e); }
+    }
+
+    function cameraFailed(err) {
+      S.cameraOn = false;
+      var name = (err && (err.name || err.message)) || String(err || '');
+      var denied = /NotAllowed|Permission/i.test(name + ' ' + String(err));
+      setText('camera-msg', denied ? T.cameraDenied : T.cameraFail);
+      RMT.show('camera-msg', true);
+      // Technical line for the admin: which page is open and why the camera failed.
+      $('camera-diag').textContent = '[' + location.host + ' · secure:' + (window.isSecureContext ? 'Y' : 'N') +
+        ' · mediaDevices:' + (navigator.mediaDevices && navigator.mediaDevices.getUserMedia ? 'Y' : 'N') +
+        ' · ' + String(name || err).substr(0, 120) + ']';
+      RMT.show('camera-diag', true);
+      setText('camera-retry', T.retryCamera);
+      RMT.show('camera-retry', true);
+      // Inside Google's frame the camera is always blocked: offer the hosted scanner.
+      var hosted = document.body.getAttribute('data-scanner') || '';
+      if (hosted && hosted.indexOf(location.host) < 0) {
+        $('go-hosted').href = hosted;
+        setText('go-hosted', T.goHosted);
+        RMT.show('go-hosted', true);
+      }
+      $('reader').style.minHeight = '0';
+    }
+    $('camera-retry').addEventListener('click', function () {
+      RMT.show('camera-retry', false); RMT.show('camera-msg', false); RMT.show('camera-diag', false);
+      $('reader').style.minHeight = '';
+      startScanner(S.mode);
+    });
+
+    function pauseCamera() {
+      try { if (S.cameraOn && S.scanner.getState() === 2) S.scanner.pause(true); } catch (e) {}
+    }
+    function resumeCamera() {
+      try { if (S.cameraOn && S.scanner.getState() === 3) S.scanner.resume(); } catch (e) {}
+    }
+
+    function onDecode(text) {
+      if (S.busy || S.offline) return;
+      var now = Date.now();
+      if (text === S.lastText && now - S.lastTime < 8000) return; // same card within 8 s (camera keeps running)
+      S.lastText = text; S.lastTime = now;
+      if (S.showing) endFlash(true); // next card while a result is shown: close it and go on
+      handleCode(text);
+    }
+
+    function handleCode(text) {
+      text = String(text || '').trim();
+      if (S.mode === 'activate') {
+        if (text.indexOf('RMTACT:') !== 0) return flash('bad', T.notActivationQr, null, resumeCamera);
+        return doActivate(text);
+      }
+      if (text.indexOf('RMTACT:') === 0) return; // activation QR shown to an active phone: ignore
+      submitId(text);
+    }
+
+    // ---- Photo-of-QR fallback (iOS / no camera permission) ----
+    $('file-input').addEventListener('change', function (ev) {
+      var file = ev.target.files && ev.target.files[0];
+      ev.target.value = '';
+      if (!file || S.busy) return;
+      unlockAudio();
+      S.busy = true;
+      overlay('wait', T.checking);
+      decodeImageFile(file).then(function (text) {
+        hideOverlay(); S.busy = false;
+        handleCode(text);
+      }).catch(function (info) {
+        // Small technical line to help the admin/IT see why it failed.
+        var diag = '[' + (info || 'error') + ' · ' + (file.type || 'no type') + ' ' + Math.round(file.size / 1024) + 'KB' +
+          ' · jsQR:' + (window.jsQR ? 'Y' : 'N') + ' BD:' + ('BarcodeDetector' in window ? 'Y' : 'N') +
+          ' H5:' + (window.Html5Qrcode ? 'Y' : 'N') + ']';
+        flash('bad', T.unreadable + '\n' + T.photoTip + '\n' + diag, null, resumeCamera, 6000);
+      });
+    });
+
+    /**
+     * Decodes a QR from a phone photo. Full-size photos (12 MP) often fail, so
+     * the image is shrunk to several sizes and tried with: the browser's own
+     * BarcodeDetector (Android), jsQR, and finally html5-qrcode.
+     */
+    function decodeImageFile(file) {
+      return new Promise(function (resolve, reject) {
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onerror = function () { URL.revokeObjectURL(url); reject('image-load-failed'); };
+        img.onload = function () {
+          var sizes = [1000, 700, 1400, 500, 2000];
+          var canvas = document.createElement('canvas');
+          var ctx = canvas.getContext('2d', { willReadFrequently: true });
+          var detector = null;
+          try { if ('BarcodeDetector' in window) detector = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { detector = null; }
+          var i = 0;
+          function next() {
+            if (i >= sizes.length) { URL.revokeObjectURL(url); return lastResort(img.naturalWidth + 'x' + img.naturalHeight); }
+            var scale = Math.min(1, sizes[i++] / Math.max(img.naturalWidth, img.naturalHeight));
+            canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+            canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            var tryJsQR = function () {
+              if (window.jsQR) {
+                var d = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                var r = jsQR(d.data, d.width, d.height, { inversionAttempts: 'attemptBoth' });
+                if (r && r.data) { URL.revokeObjectURL(url); return resolve(r.data); }
+              }
+              next();
+            };
+            if (detector) {
+              detector.detect(canvas).then(function (codes) {
+                if (codes && codes.length && codes[0].rawValue) { URL.revokeObjectURL(url); return resolve(codes[0].rawValue); }
+                tryJsQR();
+              }).catch(tryJsQR);
+            } else {
+              tryJsQR();
+            }
+          }
+          function lastResort(dims) {
+            if (!window.Html5Qrcode) return reject('no-qr-found ' + dims);
+            var fs = new Html5Qrcode('reader-file', { verbose: false });
+            fs.scanFile(file, false).then(function (t) { try { fs.clear(); } catch (e) {} resolve(t); })
+              .catch(function () { try { fs.clear(); } catch (e) {} reject('no-qr-found ' + dims); });
+          }
+          try { next(); } catch (e) { reject('decode-crash ' + (e && e.message)); }
+        };
+        img.src = url;
+      });
+    }
+
+    // ---- Manual entry (damaged cards) ----
+    function manualSubmit() {
+      var v = $('manual-id').value.trim();
+      if (!v || S.busy || S.offline) return;
+      if (S.showing) endFlash(true);
+      $('manual-id').value = '';
+      $('manual-id').blur();
+      unlockAudio();
+      submitId(v);
+    }
+    $('manual-go').addEventListener('click', manualSubmit);
+    $('manual-id').addEventListener('keydown', function (e) { if (e.key === 'Enter') manualSubmit(); });
+
+    // ---- Record the meal ----
+    function submitId(id) {
+      if (!S.staff || (S.cfg.staff.length && S.staff.date !== RMT.localDate())) { // new day: choose staff again
+        store.remove(KEYS.staff);
+        return showStaffList();
+      }
+      S.busy = true;
+      pauseCamera();
+      overlay('wait', T.checking);
+      RMT.api('recordMeal', S.token, id, S.staff.ref).then(showResult).catch(function (err) {
+        if (RMT.isForbidden(err)) { // device revoked/expired
+          hideOverlay(); S.busy = false;
+          store.remove(KEYS.device);
+          S.token = '';
+          return screen('sc-activate');
+        }
+        showResult({ code: 'ERROR' });
+      });
+    }
+
+    function showResult(r) {
+      var code = r && r.code;
+      if (code === 'STAFF_REQUIRED') {
+        hideOverlay(); S.busy = false;
+        store.remove(KEYS.staff);
+        return showStaffList();
+      }
+      // Scan results can be skipped: the next card (or a tap) closes them.
+      if (code === 'OK') return flash('ok', T.ok, r, null, 1200, true);
+      if (code === 'ALREADY_SERVED') return flash('warn', T.already, r, null, 2500, true);
+      if (code === 'NOT_FOUND') return flash('bad', T.notFound, null, null, 2500, true);
+      if (code === 'OUTSIDE_HOURS') return flash('bad', T.outside, null, null, 2500, true);
+      flash('bad', T.error, null, null, 2500, true);
+    }
+
+    // ---- Result overlay ----
+    function overlay(kind, title, r) {
+      var box = $('result');
+      box.className = 'result ' + kind;
+      setText('res-title', title);
+      var withStudent = !!r && (kind === 'ok' || kind === 'warn');
+      if (withStudent && r.photo) {
+        $('res-photo').src = r.photo;
+        RMT.show('res-photo', true); RMT.show('res-nophoto', false);
+      } else {
+        RMT.show('res-photo', false); RMT.show('res-nophoto', withStudent);
+      }
+      $('res-name').textContent = withStudent ? r.name : '';
+      $('res-class').textContent = withStudent ? r['class'] : '';
+    }
+
+    /** Shows a result for 2 s, then clears it (photo is never kept) and resumes. */
+    /**
+     * Shows a result, then clears it (the photo is never kept) and resumes.
+     * scanThrough: the camera keeps scanning underneath, so the next card,
+     * or a tap on the screen, closes this result straight away.
+     */
+    function flash(kind, title, r, after, ms, scanThrough) {
+      clearTimeout(S.flashTimer);
+      overlay(kind, title, r);
+      feedback(kind);
+      S.afterFlash = after || null;
+      S.flashTimer = setTimeout(function () { endFlash(false); }, ms || 2000);
+      if (scanThrough) { S.showing = true; S.busy = false; resumeCamera(); }
+    }
+
+    /** Closes the current result. skipped = closed early by the next card or a tap. */
+    function endFlash(skipped) {
+      clearTimeout(S.flashTimer);
+      S.flashTimer = null;
+      var after = S.afterFlash;
+      S.afterFlash = null;
+      S.showing = false;
+      hideOverlay();
+      if (skipped) return; // the next scan takes over
+      S.busy = false;
+      if (after) after(); else resumeCamera();
+    }
+    $('result').addEventListener('click', function () { if (S.showing) endFlash(false); });
+
+    function hideOverlay() {
+      RMT.show('result', false);
+      $('res-photo').removeAttribute('src');
+      $('res-name').textContent = '';
+      $('res-class').textContent = '';
+    }
+
+    // ---- Sound + vibration ----
+    var actx = null;
+    /**
+     * Phones (iPhone especially) only allow sound after a touch. The first touch
+     * anywhere switches it on, plays a silent sound to unlock it, and hides
+     * the "tap for sound" banner.
+     */
+    function unlockAudio() {
+      try {
+        actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+        if (actx.state === 'suspended') actx.resume();
+        var src = actx.createBufferSource();                 // silent 1-sample sound
+        src.buffer = actx.createBuffer(1, 1, 22050);
+        src.connect(actx.destination);
+        src.start(0);
+      } catch (e) { actx = null; }
+      soundOn = !!actx;
+      RMT.show('sound-hint', false);
+    }
+    var soundOn = false;
+    ['touchend', 'click'].forEach(function (ev) {
+      document.addEventListener(ev, function () { if (!soundOn) unlockAudio(); }, true);
+    });
+    function maybeShowSoundHint() {
+      if (soundOn) return;
+      setText('sound-hint', T.tapForSound);
+      RMT.show('sound-hint', true);
+    }
+    function tone(freq, at, dur, type) {
+      var t0 = actx.currentTime + at;
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || 'sine';
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(0.5, t0 + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(actx.destination);
+      o.start(t0); o.stop(t0 + dur + 0.05);
+    }
+    function feedback(kind) {
+      if (kind === 'wait') return;
+      try {
+        if (actx) {
+          if (kind === 'ok') { tone(880, 0, 0.12); tone(1320, 0.14, 0.2); }          // bright "ding-ding"
+          else if (kind === 'warn') { tone(600, 0, 0.18, 'triangle'); tone(600, 0.28, 0.18, 'triangle'); } // two mid beeps
+          else { tone(200, 0, 0.6, 'square'); }                                     // low buzz
+        }
+      } catch (e) {}
+      try {
+        if (navigator.vibrate) navigator.vibrate(kind === 'ok' ? 80 : kind === 'warn' ? [120, 80, 120] : 500);
+      } catch (e) {}
+    }
+
+    // ---- Offline ----
+    function updateOnline() {
+      S.offline = !navigator.onLine;
+      RMT.show('offline', S.offline);
+      $('manual-go').disabled = S.offline;
+      $('manual-id').disabled = S.offline;
+    }
+    window.addEventListener('online', updateOnline);
+    window.addEventListener('offline', updateOnline);
+    updateOnline();
+
+    init();
+  })();
+  </script>
+</body>
+</html>

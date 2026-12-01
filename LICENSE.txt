@@ -1,0 +1,87 @@
+LESEN — RMT Meal Tracking
+Hak cipta (c) 2026 Azwan Wahib ("Pengarang"). Hak cipta terpelihara.
+
+Perisian ini (kod, halaman web, templat Google Sheet dan dokumentasi) ialah
+perisian hak milik. Ia dilesenkan, bukan dijual.
+
+1. SIAPA BOLEH MENGGUNAKANNYA
+   Hanya sekolah (dan kakitangannya yang bertindak bagi pihak sekolah itu) yang
+   telah diberi kebenaran oleh Pengarang, contohnya dengan berkongsi perisian ini
+   dengan akaun sekolah tersebut ("Sekolah Yang Dibenarkan").
+
+2. APA YANG DIBENARKAN
+   - Menggunakan perisian ini untuk menguruskan rekod makan RMT sekolah sendiri.
+   - Membuat satu salinan kerja templat Google Sheet untuk tujuan itu, serta
+     salinan sandaran atau arkib data sekolah sendiri.
+
+3. APA YANG TIDAK DIBENARKAN TANPA KEBENARAN BERTULIS DARIPADA PENGARANG
+   - Menyalin, mengubah suai, menyesuaikan, menterjemah atau membuat kejuruteraan
+     balikan kod, atau menghasilkan karya terbitan daripadanya.
+   - Berkongsi, menerbitkan, menjual, menyewakan, memberi sublesen atau memberikan
+     perisian, kod atau salinan Sheet kepada mana-mana orang, sekolah atau
+     organisasi lain.
+   - Membuang atau mengubah notis ini atau baris hak cipta dalam perisian.
+
+4. PENAMATAN
+   Kebenaran ini tamat secara automatik jika syarat-syarat ini dilanggar.
+   Pengarang boleh menarik balik akses kepada perisian pada bila-bila masa.
+
+5. TIADA JAMINAN
+   Perisian ini disediakan "seadanya", tanpa sebarang jaminan. Setakat yang
+   dibenarkan oleh undang-undang, Pengarang tidak bertanggungjawab atas sebarang
+   kerugian atau kerosakan akibat penggunaannya.
+
+6. DATA
+   Setiap Sekolah Yang Dibenarkan memiliki dan bertanggungjawab atas data yang
+   dimasukkannya (sekolah ialah pengguna data di bawah Akta Perlindungan Data
+   Peribadi 2010). Pengarang tidak menerima atau menyimpan data tersebut.
+
+KOMPONEN PIHAK KETIGA
+Komponen berikut mengekalkan lesen masing-masing dan tidak tertakluk kepada
+syarat di atas: html5-qrcode (Apache License 2.0), jsQR (Apache License 2.0),
+qrcodejs (MIT License).
+
+----- ENGLISH VERSION -----
+
+LICENCE — RMT Meal Tracking
+Copyright (c) 2026 Azwan Wahib ("the Author"). All rights reserved.
+
+This software (the code, the web pages, the template Google Sheet and the
+documentation) is proprietary. It is licensed, not sold.
+
+1. WHO MAY USE IT
+   Only a school (and its staff acting for it) that the Author has authorised,
+   for example by sharing the software with that school's account
+   ("Authorised School").
+
+2. WHAT AN AUTHORISED SCHOOL MAY DO
+   - Use the software to run its own RMT meal tracking.
+   - Make one working copy of the template Sheet for that purpose, plus backup
+     or archive copies of its own data.
+
+3. WHAT IS NOT ALLOWED WITHOUT WRITTEN PERMISSION FROM THE AUTHOR
+   - Copying, modifying, adapting, translating or reverse-engineering the code,
+     or making derivative works from it.
+   - Sharing, publishing, selling, renting, sub-licensing or otherwise giving the
+     software, the code, or a copy of the Sheet to any other person, school or
+     organisation.
+   - Removing or changing this notice or the copyright lines in the software.
+
+4. ENDING
+   This permission ends automatically if these terms are broken. The Author may
+   withdraw access to the software at any time.
+
+5. NO WARRANTY
+   The software is provided "as is", without warranty of any kind. To the extent
+   the law allows, the Author is not liable for any loss or damage arising from
+   its use.
+
+6. DATA
+   Each Authorised School owns and is responsible for the data it enters (it is
+   the data user under the Personal Data Protection Act 2010). The Author does
+   not receive or hold that data.
+
+THIRD-PARTY COMPONENTS
+These keep their own licences and are not covered by the terms above:
+html5-qrcode (Apache License 2.0), jsQR (Apache License 2.0), qrcodejs (MIT
+License). Licence texts: scanner/vendor/.
